@@ -1,0 +1,61 @@
+#include <iostream>
+ #include <fstream>
+using namespace std;
+
+class Diary{
+static int total_entries;
+string entry ;
+    
+public:
+
+  void add_entry(){
+    cout << "enter entry " ;
+    cin >> entry;
+/*cin.ignore();
+getline(cin, entry);*/  
+        total_entries++;
+       
+ofstream obj("diary.txt",ios::app);
+obj << entry;
+
+}
+int  get_total(){
+    cout << "total entries" ;
+    return  total_entries;
+}
+void read_entries(){
+
+ifstream obj2("diary.txt");
+    string content;
+    while(getline(obj2,content)){
+
+        cout << content << endl;
+    }
+    
+}
+};
+ int Diary::total_entries = 0 ;
+int main(){
+Diary d;
+
+while( true){
+    int choice;
+     cout << "enter a choice ";
+    cin  >> choice ;
+    
+    if (choice == 1){
+        d.add_entry();
+    }
+   else if (choice == 2){
+    d.read_entries() ;
+}
+    else if  (choice == 3 ){
+    
+     cout << d. get_total() << endl;
+}
+else if  (choice == 4){
+    cout <<  " The app is closing.... ";
+    break;
+}
+}  
+}
